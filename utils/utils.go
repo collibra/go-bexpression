@@ -27,7 +27,7 @@ func IsNull(value interface{}) bool {
 	// typed nil interfaces
 	v := reflect.ValueOf(value)
 
-	return (v.Kind() == reflect.Ptr || v.Kind() == reflect.Slice) && v.IsNil()
+	return (v.Kind() == reflect.Pointer || v.Kind() == reflect.Slice) && v.IsNil()
 }
 
 func Ptr[T any](value T) *T {
